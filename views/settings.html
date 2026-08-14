@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - LTI Offer Letter Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    .form-input { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">LTI</div>
+        <div class="brand-text">
+          <span class="brand-title">LTI Automation</span>
+          <span class="brand-sub">Offer Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="/interns" class="nav-item">
+          <span class="nav-icon">👥</span> Intern List
+        </a>
+        <a href="/history" class="nav-item">
+          <span class="nav-icon">📜</span> Email History
+        </a>
+        <a href="/settings" class="nav-item active">
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <div class="user-panel">
+        <div class="user-info">
+          <span class="user-name" id="current-username">Admin User</span>
+          <span class="user-role">Administrator</span>
+        </div>
+        <button type="button" class="btn-logout" onclick="handleLogout()" title="Logout">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>System Configuration & Branding</h1>
+          <p>Configure company metadata, signatory info, and SMTP email rules.</p>
+        </div>
+      </div>
+
+      <div class="page-body">
+
+        <form id="settings-form" onsubmit="saveSettings(event)">
+          <!-- Branding Card -->
+          <div class="card" style="padding: 24px; margin-bottom: 24px;">
+            <h3 style="margin-bottom: 20px; font-size: 18px;">Offer Letter Branding & Signatory</h3>
+
+            <div class="form-group">
+              <label for="companyName">Company Name</label>
+              <input type="text" id="companyName" class="form-input" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ctoName">Signatory Name (CTO / Official)</label>
+                <input type="text" id="ctoName" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label for="ctoTitle">Signatory Title</label>
+                <input type="text" id="ctoTitle" class="form-input" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email & Safety Controls Card -->
+          <div class="card" style="padding: 24px; margin-bottom: 24px;">
+            <h3 style="margin-bottom: 20px; font-size: 18px;">Email Dispatch Safety & Rate Limiting</h3>
+
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap: 10px; cursor:pointer;">
+                <input type="checkbox" id="testMode" style="width:18px; height:18px;">
+                <span><strong>Enable TEST_MODE (Simulate emails without sending actual SMTP messages)</strong></span>
+              </label>
+              <p style="font-size:12px; color:#64748b; margin-top:4px; margin-left:28px;">
+                When active, offer letter PDFs are generated normally, but emails are not sent. Prevents accidental mass emailing during development.
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label for="emailDelayMs">Inter-Email Send Delay (Milliseconds)</label>
+              <input type="number" id="emailDelayMs" class="form-input" min="500" max="10000" required>
+              <p style="font-size:12px; color:#64748b; margin-top:4px;">Delay between sequential emails to avoid SMTP rate limit blocks (Default: 1500ms).</p>
+            </div>
+          </div>
+
+          <!-- SMTP Readonly Overview Card -->
+          <div class="card" style="padding: 24px; margin-bottom: 24px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 16px;">
+              <h3 style="font-size: 18px;">SMTP Server Credentials Status</h3>
+              <span id="smtp-status-badge" class="badge">Checking...</span>
+            </div>
+
+            <p style="font-size:13px; color:#64748b; margin-bottom:16px;">
+              SMTP passwords and secret credentials are securely stored in the <code>.env</code> file on the server.
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>SMTP Host</label>
+                <input type="text" id="smtpHost" class="form-input" readonly style="background:#f1f5f9;">
+              </div>
+              <div class="form-group">
+                <label>SMTP Port</label>
+                <input type="text" id="smtpPort" class="form-input" readonly style="background:#f1f5f9;">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>SMTP Username / Sender</label>
+              <input type="text" id="smtpUser" class="form-input" readonly style="background:#f1f5f9;">
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">💾 Save Settings</button>
+          </div>
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

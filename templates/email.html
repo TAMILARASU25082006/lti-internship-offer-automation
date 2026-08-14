@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LTI Internship Offer Letter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      color: #333333;
+    }
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e1e8ed;
+    }
+    .email-header {
+      background-color: #004488;
+      color: #ffffff;
+      padding: 24px 30px;
+      text-align: left;
+    }
+    .email-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .email-header p {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+    .email-body {
+      padding: 30px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .email-body p {
+      margin-bottom: 16px;
+    }
+    .attachment-notice {
+      background-color: #eef5fc;
+      border-left: 4px solid #004488;
+      padding: 12px 16px;
+      margin: 20px 0;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #003366;
+    }
+    .email-footer {
+      background-color: #f8fafc;
+      padding: 20px 30px;
+      border-top: 1px solid #e1e8ed;
+      font-size: 14px;
+    }
+    .sign-name {
+      font-weight: bold;
+      color: #004488;
+    }
+    .sign-title {
+      color: #666666;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <div class="email-header">
+      <h1>{{COMPANY_NAME}}</h1>
+      <p>Learning & Technology Institute</p>
+    </div>
+    <div class="email-body">
+      <p>Dear <strong>{{NAME}}</strong>,</p>
+
+      <p>Greetings from {{COMPANY_NAME}}.</p>
+
+      <p>We are pleased to share your internship offer letter for the <strong>{{COURSE}}</strong> program.</p>
+
+      <div class="attachment-notice">
+        📎 <strong>Attachment Included:</strong> Please find your personalized internship offer letter PDF attached to this email.
+      </div>
+
+      <p>We look forward to having you as part of the {{COMPANY_NAME}} internship program and wish you an empowering learning journey ahead.</p>
+    </div>
+    <div class="email-footer">
+      <p>Regards,</p>
+      <div class="sign-name">{{CTO_NAME}}</div>
+      <div class="sign-title">{{CTO_TITLE}}</div>
+      <div class="sign-title">{{COMPANY_NAME}}</div>
+    </div>
+  </div>
+</body>
+</html>

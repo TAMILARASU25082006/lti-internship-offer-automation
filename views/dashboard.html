@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - LTI Internship Offer Letter Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">LTI</div>
+        <div class="brand-text">
+          <span class="brand-title">LTI Automation</span>
+          <span class="brand-sub">Offer Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="/dashboard" class="nav-item active">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="/interns" class="nav-item">
+          <span class="nav-icon">👥</span> Intern List
+        </a>
+        <a href="/history" class="nav-item">
+          <span class="nav-icon">📜</span> Email History
+        </a>
+        <a href="/settings" class="nav-item">
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <div class="user-panel">
+        <div class="user-info">
+          <span class="user-name" id="current-username">Admin User</span>
+          <span class="user-role">Administrator</span>
+        </div>
+        <button type="button" class="btn-logout" onclick="handleLogout()" title="Logout">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>Admin Control Dashboard</h1>
+          <p>Generate & Send Personalized Internship Offer Letters in Bulk</p>
+        </div>
+        <div class="top-actions">
+          <span class="badge-mode test" id="mode-badge">⚡ TEST_MODE: ACTIVE (Safe Mode)</span>
+        </div>
+      </div>
+
+      <div class="page-body">
+        <!-- Dashboard Statistics Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon total">👥</div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label">Total Interns</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon generated">📄</div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-generated">0</span>
+              <span class="stat-label">Letters Generated</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon sent">🚀</div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-sent">0</span>
+              <span class="stat-label">Emails Sent</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon pending">⏳</div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-pending">0</span>
+              <span class="stat-label">Emails Pending</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon failed">⚠️</div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-failed">0</span>
+              <span class="stat-label">Emails Failed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Excel / CSV File Upload Card -->
+        <div class="upload-card">
+          <h2 style="font-size:18px; margin-bottom: 8px;">Upload Intern Roster (.xlsx / .csv)</h2>
+          <p style="font-size:13px; color:#64748b; margin-bottom: 20px;">
+            Upload your student list. Expected columns: <strong>Name, Email, Phone, Course, StartDate, EndDate, InternshipType</strong>.
+          </p>
+
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-icon">📥</div>
+            <div class="dropzone-title">Drag & Drop your Excel or CSV file here</div>
+            <div class="dropzone-sub">or click to browse from computer (.xlsx, .xls, .csv up to 10MB)</div>
+            <input type="file" id="file-input" accept=".xlsx, .xls, .csv" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Recent Intern Records Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recent Intern Imports & Offer Letters</div>
+            <div style="display:flex; gap: 10px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="generateAllPdfs()">⚡ Generate All PDFs</button>
+              <button type="button" class="btn btn-success btn-sm" id="btn-send-all" onclick="sendAllPendingEmails()">📧 Send All Pending</button>
+            </div>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Offer Letter No</th>
+                  <th>Student Info</th>
+                  <th>Course</th>
+                  <th>Period</th>
+                  <th>Email Status</th>
+                  <th>PDF Letter</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="interns-table-body">
+                <tr><td colspan="7" style="text-align:center; padding: 30px;">Loading intern data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Excel Upload Validation Modal -->
+  <div class="modal-backdrop" id="validation-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-size:18px;">File Record Validation Summary</h3>
+        <button type="button" onclick="closeModal('validation-modal')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display:flex; gap: 20px; margin-bottom: 20px; background:#f8fafc; padding:16px; border-radius:8px;">
+          <div><strong>Total Rows:</strong> <span id="summary-total">0</span></div>
+          <div style="color:#059669;"><strong>Valid Records:</strong> <span id="summary-valid">0</span></div>
+          <div style="color:#dc2626;"><strong>Invalid / Errors:</strong> <span id="summary-invalid">0</span></div>
+        </div>
+
+        <!-- Invalid Rows Table -->
+        <div id="invalid-rows-container" style="display:none; margin-bottom:24px;">
+          <h4 style="color:#dc2626; margin-bottom:8px;">⚠️ Invalid Rows (Will be skipped during import)</h4>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Row</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Validation Errors</th>
+              </tr>
+            </thead>
+            <tbody id="invalid-rows-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Valid Rows Table -->
+        <div>
+          <h4 style="color:#059669; margin-bottom:8px;">✓ Valid Records Preview (First 10)</h4>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Period</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="valid-rows-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('validation-modal')">Cancel / Re-upload</button>
+        <button type="button" class="btn btn-success" id="btn-confirm-import" onclick="confirmImport()">Confirm & Import Valid Records</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offer Letter Live Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal">
+    <div class="modal-content" style="max-width: 900px; height: 90vh;">
+      <div class="modal-header">
+        <h3 style="font-size:18px;">Personalized Offer Letter Live Preview</h3>
+        <button type="button" onclick="closeModal('preview-modal')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 0;">
+        <iframe id="preview-iframe" style="width: 100%; height: 100%; border: none;"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('preview-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/upload.js"></script>
+  <script src="/js/interns.js"></script>
+</body>
+</html>

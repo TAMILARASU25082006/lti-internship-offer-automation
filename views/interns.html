@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Roster - LTI Offer Letter Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">LTI</div>
+        <div class="brand-text">
+          <span class="brand-title">LTI Automation</span>
+          <span class="brand-sub">Offer Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="/interns" class="nav-item active">
+          <span class="nav-icon">👥</span> Intern List
+        </a>
+        <a href="/history" class="nav-item">
+          <span class="nav-icon">📜</span> Email History
+        </a>
+        <a href="/settings" class="nav-item">
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <div class="user-panel">
+        <div class="user-info">
+          <span class="user-name" id="current-username">Admin User</span>
+          <span class="user-role">Administrator</span>
+        </div>
+        <button type="button" class="btn-logout" onclick="handleLogout()" title="Logout">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>Intern Management Roster</h1>
+          <p>Search, filter, generate offer letters, and send emails to interns.</p>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="generateAllPdfs()">⚡ Generate All PDFs</button>
+          <button type="button" class="btn btn-success btn-sm" id="btn-send-all" onclick="sendAllPendingEmails()">📧 Send All Pending</button>
+        </div>
+      </div>
+
+      <div class="page-body">
+
+        <!-- Controls & Filter Bar -->
+        <div class="card" style="padding: 20px; margin-bottom: 24px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+            
+            <!-- Filter Tabs -->
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="applyFilter('')">All</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="applyFilter('PENDING')">⏳ Pending</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="applyFilter('GENERATED')">📄 Generated</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="applyFilter('SENT')">✓ Sent</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="applyFilter('FAILED')">⚠️ Failed</button>
+            </div>
+
+            <!-- Search Input -->
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="search-input" class="form-input" placeholder="Search name, email, course..." style="width:260px; padding:8px 12px; font-size:13px;" oninput="handleSearch(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Interns Table -->
+        <div class="card">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Offer Letter No</th>
+                  <th>Student Info</th>
+                  <th>Course</th>
+                  <th>Period</th>
+                  <th>Email Status</th>
+                  <th>PDF Letter</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="interns-table-body">
+                <tr><td colspan="7" style="text-align:center; padding: 30px;">Loading intern data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Live Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal">
+    <div class="modal-content" style="max-width: 900px; height: 90vh;">
+      <div class="modal-header">
+        <h3 style="font-size:18px;">Offer Letter Live Preview</h3>
+        <button type="button" onclick="closeModal('preview-modal')" style="background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body" style="padding: 0;">
+        <iframe id="preview-iframe" style="width: 100%; height: 100%; border: none;"></iframe>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('preview-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/interns.js"></script>
+</body>
+</html>

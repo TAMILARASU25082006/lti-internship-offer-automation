@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Internship Offer Letter - {{NAME}}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 20mm 20mm 20mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #222222;
+      background: #ffffff;
+      padding: 40px;
+    }
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #004488;
+      padding-bottom: 15px;
+    }
+    .header-table td {
+      vertical-align: middle;
+    }
+    .company-brand {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #004488;
+      letter-spacing: 1px;
+    }
+    .company-sub {
+      font-size: 10pt;
+      color: #666666;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+    .meta-box {
+      text-align: right;
+      font-size: 9.5pt;
+      color: #444444;
+    }
+    .meta-box strong {
+      color: #004488;
+    }
+    .doc-title {
+      text-align: center;
+      font-size: 16pt;
+      font-weight: 700;
+      color: #004488;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 25px 0 30px 0;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 10px;
+    }
+    .salutation {
+      font-size: 12pt;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    .content-p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+    .highlight-box {
+      background-color: #f4f7fa;
+      border-left: 4px solid #004488;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 2px;
+    }
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+    .details-table td {
+      padding: 6px 0;
+      font-size: 10.5pt;
+    }
+    .details-table td.label {
+      width: 35%;
+      font-weight: 600;
+      color: #333333;
+    }
+    .details-table td.val {
+      width: 65%;
+      color: #004488;
+      font-weight: 600;
+    }
+    .closing {
+      margin-top: 40px;
+    }
+    .signature-area {
+      margin-top: 40px;
+    }
+    .sign-name {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #004488;
+    }
+    .sign-title {
+      font-size: 10pt;
+      color: #555555;
+    }
+    .sign-company {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #222222;
+    }
+    .footer {
+      position: fixed;
+      bottom: 20px;
+      left: 40px;
+      right: 40px;
+      text-align: center;
+      font-size: 8.5pt;
+      color: #888888;
+      border-top: 1px solid #eeeeee;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <table class="header-table">
+    <tr>
+      <td>
+        <div class="company-brand">{{COMPANY_NAME}}</div>
+        <div class="company-sub">Learning & Technology Institute</div>
+      </td>
+      <td class="meta-box">
+        <div><strong>Offer Letter No:</strong> {{OFFER_NUMBER}}</div>
+        <div><strong>Date:</strong> {{DATE}}</div>
+      </td>
+    </tr>
+  </table>
+
+  <div class="doc-title">Internship Offer Letter</div>
+
+  <div class="salutation">Dear {{NAME}},</div>
+
+  <p class="content-p">
+    We are pleased to offer you an internship opportunity with <strong>{{COMPANY_NAME}}</strong> for the <strong>{{COURSE}}</strong> program.
+  </p>
+
+  <p class="content-p">
+    After reviewing your academic credentials and background, we believe that your skillset aligns well with our technical standards and hands-on training objectives.
+  </p>
+
+  <div class="highlight-box">
+    <table class="details-table">
+      <tr>
+        <td class="label">Candidate Name:</td>
+        <td class="val">{{NAME}}</td>
+      </tr>
+      <tr>
+        <td class="label">Program / Course:</td>
+        <td class="val">{{COURSE}}</td>
+      </tr>
+      <tr>
+        <td class="label">Internship Type:</td>
+        <td class="val">{{INTERNSHIP_TYPE}}</td>
+      </tr>
+      <tr>
+        <td class="label">Internship Period:</td>
+        <td class="val">{{START_DATE}} to {{END_DATE}}</td>
+      </tr>
+    </table>
+  </div>
+
+  <p class="content-p">
+    During this period, you will have the opportunity to work on practical tasks, gain valuable industry exposure, and enhance your technical competence under expert guidance.
+  </p>
+
+  <p class="content-p">
+    We welcome you to {{COMPANY_NAME}} and wish you a successful and valuable learning experience.
+  </p>
+
+  <div class="closing">
+    <p>Regards,</p>
+    <div class="signature-area">
+      <div class="sign-name">{{CTO_NAME}}</div>
+      <div class="sign-title">{{CTO_TITLE}}</div>
+      <div class="sign-company">{{COMPANY_NAME}}</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    This is an officially generated digital document. Verification Code: {{OFFER_NUMBER}} | {{COMPANY_NAME}} Internship Portal
+  </div>
+
+</body>
+</html>

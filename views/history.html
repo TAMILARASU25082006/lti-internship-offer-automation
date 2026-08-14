@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Audit History - LTI Automation</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">LTI</div>
+        <div class="brand-text">
+          <span class="brand-title">LTI Automation</span>
+          <span class="brand-sub">Offer Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="/interns" class="nav-item">
+          <span class="nav-icon">👥</span> Intern List
+        </a>
+        <a href="/history" class="nav-item active">
+          <span class="nav-icon">📜</span> Email History
+        </a>
+        <a href="/settings" class="nav-item">
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <div class="user-panel">
+        <div class="user-info">
+          <span class="user-name" id="current-username">Admin User</span>
+          <span class="user-role">Administrator</span>
+        </div>
+        <button type="button" class="btn-logout" onclick="handleLogout()" title="Logout">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div class="page-title">
+          <h1>Email Audit & Activity Logs</h1>
+          <p>Complete execution history of email dispatch attempts and SMTP logs.</p>
+        </div>
+      </div>
+
+      <div class="page-body">
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Recorded Email Attempts</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadEmailHistory()">🔄 Refresh Logs</button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Offer Number</th>
+                  <th>Recipient Details</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                  <th>Timestamp</th>
+                  <th>Log Details</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <tr><td colspan="6" style="text-align:center; padding:30px;">Loading audit logs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>
